@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Login Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; }
+    .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .row { margin-bottom: 12px; }
+    label { display: block; font-size: 14px; margin-bottom: 6px; }
+    input[type=text], input[type=password] { width: 100%; padding: 8px; }
+    button { padding: 8px 12px; cursor: pointer; }
+    #message { margin-top: 14px; font-weight: bold; }
+    .ok { color: #1a7f37; }
+    .err { color: #b00020; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Login</h2>
+    <form id="login-form">
+      <div class="row">
+        <label for="username">Username</label>
+        <input id="username" type="text" />
+      </div>
+      <div class="row">
+        <label for="password">Password</label>
+        <input id="password" type="password" />
+      </div>
+      <button id="submit" type="submit">Sign in</button>
+    </form>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const VALID_USER = "admin";
+    const VALID_PASS = "password123";
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {{
+      e.preventDefault();
+      const u = document.getElementById('username').value;
+      const p = document.getElementById('password').value;
+      const msg = document.getElementById('message');
+
+      if (u === VALID_USER && p === VALID_PASS) {{
+        msg.textContent = 'Welcome, ' + u + '!';
+        msg.className = 'ok';
+      }} else {{
+        msg.textContent = 'Invalid credentials';
+        msg.className = 'err';
+      }}
+    }});
+  </script>
+</body>
+</html>
